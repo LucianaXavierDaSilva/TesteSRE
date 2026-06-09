@@ -24,6 +24,7 @@ Ferramentas:
 * Traces: mostram "qual parte" do sistema está lenta ou falhando.
 
 Alertas: Configuração de regras rígidas integradas a canais de comunicação Slack. Os limites de alerta seriam flexíveis e tolerantes em Dev/Homologação, e altamente rigorosos em Produção.
+
 Desafios: O principal desafio reside no controle de custos de armazenamento e na prevenção da "fadiga de alertas".
 Para mitigar isso, deve-se calibrar os alertas com base no impacto real ao usuário foco em sintomas e documentar rotinas operacionais em runbooks claras para responder a cada incidente gerado.
 
@@ -34,21 +35,25 @@ Para mitigar isso, deve-se calibrar os alertas com base no impacto real ao usuá
 Exemplo Prático: Serviço API de autenticação ou consulta judicial.
 SLI: Proporção de requisições HTTP válidas que retornaram código de status de sucesso menor que 500 em menos de 200 milissegundos.
 SLO: O SLI deve ser verdadeiro para 99,5% das requisições ao longo de um período móvel de 30 dias.
+
 Error Budget Orçamento de Erro: É o espaço total para falhas permitido pelo SLO.
+
 Matematicamente, se o SLO de disponibilidade é de 99,5%, o Error Budget é o complemento de 100% - 99,5% = 0,5%.
+
 Ele funciona como uma moeda de troca: enquanto houver orçamento disponível, o time de desenvolvimento tem liberdade para acelerar deploys e inovações; se o orçamento for completamente consumido, o time de SRE aciona um gatilho de segurança operacional, congelando novos deploys e direcionando o foco do time exclusivamente para correções de estabilidade e confiabilidade.
 
 ## 04 - Relate uma atividade operacional à qual você aplicou automação com o intuito de reduzir o trabalho manual (toil): descreva a tarefa, as ferramentas utilizadas e o resultado obtido.
-A Tarefa Toil: Criação manual e repetitiva de infraestrutura como buckets de armazenamento, redes e instâncias de máquinas virtuais e provisionamento de rotinas de acessos para novos microsserviços ou novos desenvolvedores nos ambientes corporativos. Essa abordagem gerava inconsistência de padrões, falhas humanas e desalinhamento entre os ambientes de Dev e Produção.
+A Tarefa Toil: Criação manual e repetitiva de infraestrutura como buckets de armazenamento, redes e instâncias de máquinas virtuais e provisionamento de rotinas de acessos para novos microsserviços ou novos desenvolvedores nos ambientes corporativos.
+Essa abordagem gerava inconsistência de padrões, falhas humanas e desalinhamento entre os ambientes de Dev e Produção.
 Ferramentas Utilizadas:
 Terraform, Infraestrutura como Código - IaC, GitLab para versionamento e automação de pipelines de CI/CD, além de Shell Scripting / Bash para tratamentos de automação de baixo nível.
 
 Resultado Obtido: Toda a infraestrutura foi mapeada e declarada em arquivos de configuração versionados. O processo de criação de recursos foi reduzido de horas de trabalho manual para poucos minutos através da execução automatizada da pipeline.
 Eliminamos completamente o retrabalho, garantimos a rastreabilidade das alterações via commits e asseguramos que o ambiente de homologação fosse um espelho exato do ambiente produtivo, minimizando erros em tempo de deploy.
 
-## 05 - De que maneira você utiliza a Inteligência Artificial em seu cotidiano profissional atualmente?Utilizo a
-Inteligência Artificial Generativa como um acelerador de produtividade técnico e operacional. No meu dia a dia como engenheira, adoto ferramentas baseadas em LLMs como Google Gemini e Google AI Studio atuando como um "copiloto técnico" de forma consultiva.
-Minhas principais frentes de uso envolvem
+## 05 - De que maneira você utiliza a Inteligência Artificial em seu cotidiano profissional atualmente?
+Utilizo a Inteligência Artificial Generativa como um acelerador de produtividade técnico e operacional. No meu dia a dia como engenheira, adoto ferramentas baseadas em LLMs como Google Gemini e Google AI Studio atuando como um "copiloto técnico" de forma consultiva.
+Minhas principais frentes de uso envolvem:
 * Otimização e depuração de código: Construção, revisão e validação rápida de scripts de automação em Python ou Bash, além da criação e linting de manifestos do Kubernetes (YAML) e arquivos do Terraform.
 * Consultas Técnicas e Engenharia de Prompts: Uso a IA para interpretar estruturas densas de logs ou decodificar mensagens de erro complexas de sistemas distribuídos com mais rapidez.
 * Documentação Técnica: Engenharia de confiabilidade exige documentação robusta de arquiteturas.
